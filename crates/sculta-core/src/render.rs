@@ -7230,6 +7230,14 @@ fn write_png_header(out: &mut Vec<u8>, fb: &Framebuffer, has_alpha: bool) {
     write_png_chunk(out, b"IHDR", &ihdr);
 }
 
+/// Encode a plain RGB picture (`w * h * 3` bytes, top row first) as PNG.
+pub fn encode_rgb_png(w: usize, h: usize, rgb: Vec<u8>) -> Result<Vec<u8>, String> {
+    if w == 0 || h == 0 || rgb.len() != w * h * 3 {
+        return Err(format!("picture of {w} x {h} needs {} bytes, got {}", w * h * 3, rgb.len()));
+    }
+    Ok(encode_png(&Framebuffer { w, h, rgb, ..Framebuffer::empty() }))
+}
+
 /// Zero-dependency pure-Rust L1-streaming PNG encoder (2-row ring buffer = ~3 KB instead of 786 KB!).
 /// Combines SIMD PNG Sub-filter + RFC 1951 Fixed-Huffman LZ77/RLE + incremental Adler-32 in one L1-hot pass.
 #[inline(never)]

@@ -11,12 +11,14 @@ members = [
     "crates/sculta-cad",
     "crates/sculta-sheet",
     "crates/sculta-fem",
+    "crates/sculta-rig",
 ]
 default-members = [
     "crates/sculta-core",
     "crates/sculta-lang",
     "crates/sculta-cli",
     "crates/sculta-mcp",
+    "crates/sculta-rig",
 ]
 
 [workspace.package]
